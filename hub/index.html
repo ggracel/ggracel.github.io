@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>foqs. hub</title>
-<meta name="description" content="foqs. - Google Ads, TikTok Ads and websites. Sign in to the foqs. hub for habit, Ura+ and flow.">
+<meta name="description" content="foqs. - Google Ads, TikTok Ads and websites. Sign in to the foqs. hub for habit, Ura+, flow and diktat.">
 <meta name="theme-color" content="#141112">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -129,6 +129,7 @@ body.reveal[data-view="login"] .view[data-view="hub"]{transform:none;filter:none
 .view.entering .d-mod:nth-child(1){animation-delay:.10s}
 .view.entering .d-mod:nth-child(2){animation-delay:.16s}
 .view.entering .d-mod:nth-child(3){animation-delay:.22s}
+.view.entering .d-mod:nth-child(4){animation-delay:.28s}
 .view.entering .foot{animation:riseIn .34s .3s both}
 .lg-btn.busy{pointer-events:none;opacity:.85}
 
@@ -438,6 +439,37 @@ body.guest .lg-close{display:flex}
 @keyframes fxnote{0%,8%{opacity:0;transform:translateY(3px)}14%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
 @media(max-width:900px){.d-grid.two{grid-template-columns:1fr}.d-feat .d-body{grid-template-columns:1fr;gap:18px;padding:16px 14px}.fx-main{grid-template-columns:auto minmax(0,1fr)}.fx-bars{grid-column:1/-1;height:56px}}
 @media(prefers-reduced-motion:reduce){.fx-arc{animation:none;stroke-dasharray:68 100}.fx-bars b{animation:none;transform:none}.fx-list .hb-box,.fx-list .hb-box::after,.fx-name,.fx-note{animation:none}.fx-note{opacity:1}}
+
+/* ===== diktat in the hub ===== */
+.dk{padding:16px}
+.dk .prev-top{gap:10px}.dk .prev-top small{margin-right:auto}
+.dk-state{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--mute);transition:color .3s}
+.dk-state i{width:5px;height:5px;border-radius:50%;background:var(--mute);transition:background .3s}
+.dk.run .dk-state{color:var(--teal)}.dk.run .dk-state i{background:var(--teal)}
+.dk.done .dk-state{color:var(--pos)}.dk.done .dk-state i{background:var(--pos)}
+.dk-chat{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.dk-bub{align-self:flex-start;max-width:78%;background:var(--ink3);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:13px;color:var(--dim);line-height:1.4}
+.dk-field{display:flex;align-items:flex-end;gap:10px;min-height:66px;background:var(--ink2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;transition:border-color .3s}
+.dk.run .dk-field{border-color:rgba(70,190,197,.5)}
+.dk-txt{flex:1;margin:0;font-size:14.5px;line-height:1.5;min-width:0}
+.dk-txt span{display:inline-block;opacity:0;transform:translateY(7px);color:var(--teal);transition:opacity .25s,transform .25s,color .25s}
+.dk.run .dk-txt span{opacity:1;transform:none;color:var(--fg);
+  transition:opacity .32s calc(var(--i)*.3s + .45s),transform .38s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.3s + .45s),color .7s calc(var(--i)*.3s + .75s)}
+.dk-send{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink4);color:var(--mute);transition:background .3s,color .3s}
+.dk.done .dk-send{background:var(--teal);color:#0d2c2e}
+.dk-pill{display:flex;align-items:center;gap:12px;background:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;margin-bottom:12px}
+.dk-mic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink4);color:var(--mute);transition:background .3s,color .3s}
+.dk.run .dk-mic{background:var(--teal);color:#0d2c2e}
+.dk.done .dk-mic{background:rgba(90,216,174,.16);color:var(--pos)}
+.dk-wave{flex:1;display:flex;align-items:center;gap:3px;height:22px;min-width:0}
+.dk-wave i{flex:1;max-width:5px;height:100%;border-radius:3px;background:var(--line2);transform:scaleY(.16);transition:transform .35s,background .3s}
+.dk.run .dk-wave i{background:var(--teal);animation:dkwave .9s ease-in-out infinite;animation-delay:calc(var(--i)*-.13s)}
+.dk.done .dk-wave i{animation:none;background:var(--line2);transform:scaleY(.16)}
+@keyframes dkwave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(var(--a,.9))}}
+.dk-lab{flex:0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);min-width:9ch;text-align:right}
+.dk.done .dk-lab{color:var(--pos)}
+.ft-new.free i{animation:none}
+@media(prefers-reduced-motion:reduce){.dk-wave i{animation:none!important}}
 </style>
 <script defer src="/track.js?v=2"></script>
 </head>
@@ -462,11 +494,40 @@ body.guest .lg-close{display:flex}
         </div>
       </div>
       <div class="d-intro">
-        <span class="d-eyebrow"><i></i>New · foqs.flow is live</span>
-        <h1>Three apps. One login.</h1>
+        <span class="d-eyebrow"><i></i>New · foqs.diktat for Android</span>
+        <h1>Four apps. One login.</h1>
         <p>Small tools built for my own work, now all in one place and on your phone.</p>
       </div>
       <div class="d-grid two">
+        <a class="d-mod d-feat" id="modDiktat" href="/diktat/" data-public>
+          <span class="b-cor tl"></span><span class="b-cor tr"></span><span class="b-cor bl"></span><span class="b-cor br"></span>
+          <span class="b-scan"></span>
+          <div class="d-head"><span>MOD <b>DKT-04</b> &middot; new</span><span class="b-led"><i></i>beta</span></div>
+          <div class="d-body">
+            <div class="ft-l">
+              <span class="ft-new free"><i></i>Free during beta</span>
+              <h2>foqs.<b>diktat</b><i>.</i><span class="inst" title="Android app, installed from foqs.si/diktat"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Android app</span></h2>
+              <p>Talk instead of typing. Press the side button, say it, and the text lands where your cursor is, in any app on your phone.</p>
+              <div class="b-read">
+                <div><span>Works in</span><span>Messages, WhatsApp, mail, notes</span></div>
+                <div><span>Language</span><span>Slovenian and English, mixed</span></div>
+                <div><span>Privacy</span><span>No audio or text is stored</span></div>
+                <div><span>Price</span><span>Free while in beta</span></div>
+                <div><span>Access</span><span>Invite only</span></div>
+              </div>
+              <div class="ft-cta"><span class="ft-btn">Get diktat <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span><small>Android &middot; uses your foqs. login</small></div>
+            </div>
+            <div class="prev dk" id="dkDemo" aria-hidden="true">
+              <div class="prev-top"><small>Messages</small><span class="dk-state"><i></i><span id="dkState">Ready</span></span><span class="prev-dot"></span></div>
+              <div class="dk-chat">
+                <div class="dk-bub">Kje si? Začnemo ob osmih.</div>
+                <div class="dk-field"><p class="dk-txt"><span style="--i:0">Pridem</span> <span style="--i:1">čez</span> <span style="--i:2">deset</span> <span style="--i:3">minut,</span> <span style="--i:4">se</span> <span style="--i:5">vidiva</span> <span style="--i:6">pri</span> <span style="--i:7">vhodu.</span></p><span class="dk-send"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+              </div>
+              <div class="dk-pill"><span class="dk-mic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="dk-wave"><i style="--i:0;--a:0.5"></i><i style="--i:1;--a:0.85"></i><i style="--i:2;--a:0.6"></i><i style="--i:3;--a:1"></i><i style="--i:4;--a:0.7"></i><i style="--i:5;--a:0.45"></i><i style="--i:6;--a:0.95"></i><i style="--i:7;--a:0.65"></i><i style="--i:8;--a:0.8"></i><i style="--i:9;--a:0.5"></i><i style="--i:10;--a:0.9"></i><i style="--i:11;--a:0.6"></i><i style="--i:12;--a:0.75"></i><i style="--i:13;--a:0.4"></i><i style="--i:14;--a:0.85"></i><i style="--i:15;--a:0.55"></i><i style="--i:16;--a:0.7"></i><i style="--i:17;--a:0.95"></i><i style="--i:18;--a:0.5"></i><i style="--i:19;--a:0.8"></i></span><span class="dk-lab" id="dkLab">Side button</span></div>
+              <div class="sn-foot"><span class="up">Live as you speak</span><span>Any text field</span><span>Nothing stored</span></div>
+            </div>
+          </div>
+        </a>
         <a class="d-mod d-feat" id="modFlow" href="/flow">
           <span class="b-cor tl"></span><span class="b-cor tr"></span><span class="b-cor bl"></span><span class="b-cor br"></span>
           <span class="b-scan"></span>
@@ -554,8 +615,9 @@ body.guest .lg-close{display:flex}
         </a>
             </div>
       <section class="d-log" aria-label="Latest updates">
-        <div class="d-log-head"><span>Changelog &middot; <b>latest updates</b></span><span class="b-led"><i></i>21 Nov 2026</span></div>
+        <div class="d-log-head"><span>Changelog &middot; <b>latest updates</b></span><span class="b-led"><i></i>03 Dec 2026</span></div>
         <ol>
+          <li><time>03 Dec</time><span class="tag">diktat 0.7</span><p>New Android app. Press the side button, speak, and the text is typed where your cursor is. Free during beta.</p></li>
           <li><time>21 Nov</time><span class="tag">flow 1.0</span><p>New app. Monthly costs as a checklist, income per client with open invoices, and what is left, on phone and desktop.</p></li>
           <li><time>10 Oct</time><span class="tag">sonar 7.1</span><p>A live view next to the demo bot, with its own guard rails and a confirm step before anything trades.</p></li>
           <li><time>05 Oct</time><span class="tag">sonar 6.9</span><p>Copy tab follows a shortlist of wallets in shadow. The morning review now lives inside the app.</p></li>
@@ -607,13 +669,14 @@ body.guest .lg-close{display:flex}
         <span class="in-only">No account yet? <button type="button" class="linkish" data-mode="register">Create account</button> · <button type="button" class="linkish" id="forgotBtn">Forgot password</button></span>
         <span class="rec-only">Remembered it? <button type="button" class="linkish" data-mode="signin">Sign in</button></span>
       </p>
-      <p class="lg-hint">3 Apps, One Login.</p>
+      <p class="lg-hint">4 Apps, One Login.</p>
     </div>
       <div class="lg-peek" aria-hidden="true">
         <span class="lg-peek-lab">Inside</span>
         <span class="lg-peek-row"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>foqs.habit</b><i>Win the day</i></span>
         <span class="lg-peek-row"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Ura+</b><i>Hours into money</i></span>
         <span class="lg-peek-row"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>foqs.flow</b><i>Money in, money out</i></span>
+        <span class="lg-peek-row"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>foqs.diktat</b><i>Talk instead of typing</i></span>
       </div></div></div>
   </div>
 </section>
@@ -824,12 +887,36 @@ document.querySelector('.d-grid').addEventListener('click', function(e){
   if (!document.body.classList.contains('guest')) return;
   const a = e.target.closest('.d-mod');
   if (!a) return;
+  if (a.hasAttribute('data-public')) return;
   e.preventDefault();
   openAuth('register');
 }, true);
 document.getElementById('guestIn').onclick = function(){ openAuth('signin'); };
 document.getElementById('lgClose').onclick = closeAuth;
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAuth(); });
+
+
+/* diktat demo: listen, words land one by one, done, pause, again */
+(function(){
+  var d = document.getElementById('dkDemo'); if (!d) return;
+  var st = document.getElementById('dkState'), lab = document.getElementById('dkLab');
+  function set(a, b){ st.textContent = a; lab.textContent = b; }
+  if (reduce){ d.classList.add('run', 'done'); set('Inserted', 'Done'); return; }
+  var seen = false, busy = false;
+  function cycle(){
+    if (!seen || document.hidden){ busy = false; return; }
+    busy = true;
+    d.classList.remove('done'); d.classList.add('run'); set('Listening', 'Listening');
+    setTimeout(function(){ d.classList.add('done'); set('Inserted', 'Done'); }, 3900);
+    setTimeout(function(){ d.classList.remove('run', 'done'); set('Ready', 'Side button'); }, 7200);
+    setTimeout(cycle, 8400);
+  }
+  function wake(){ if (!busy) cycle(); }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ seen = en[0].isIntersecting; if (seen) wake(); }, { threshold: 0.35 }).observe(d);
+  } else { seen = true; wake(); }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) wake(); });
+})();
 
 /* clock */
 function tick(){
