@@ -71,6 +71,7 @@ input:focus,select:focus{outline:0;border-color:var(--teal)}
     <input id="lPass" type="password" placeholder="Geslo" autocomplete="current-password" required>
     <button class="btn p" type="submit">Prijava</button>
     <div class="err" id="lErr"></div>
+    <button type="button" id="lForgot" style="align-self:center;border:0;background:none;padding:4px 2px;color:var(--mut);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Pozabljeno geslo?</button>
   </form>
 
   <section class="hide" id="app">
@@ -199,6 +200,14 @@ $("#login").addEventListener("submit", async (e) => {
   $("#lErr").textContent = "";
   const { error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lPass").value });
   if (error) $("#lErr").textContent = "Napačen e-naslov ali geslo.";
+});
+// pozabljeno geslo: povezava iz e-pošte odpre foqs.si/hub, kjer se vpiše novo geslo
+$("#lForgot").addEventListener("click", async () => {
+  if (!sb) return; const em = $("#lEmail").value.trim();
+  if (!em) { $("#lErr").textContent = "Najprej zgoraj vpiši e-naslov, potem klikni Pozabljeno geslo."; $("#lEmail").focus(); return; }
+  $("#lErr").textContent = "Pošiljam povezavo ...";
+  const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: "https://foqs.si/hub/" });
+  $("#lErr").textContent = error ? "Povezave ni bilo mogoče poslati. Poskusi čez minuto." : "Če ta e-naslov ima račun, je povezava za novo geslo na poti.";
 });
 $("#out").addEventListener("click", async () => { if (sb) await sb.auth.signOut(); else location.search = ""; });
 </script>

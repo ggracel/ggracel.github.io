@@ -968,6 +968,8 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-v
         <button class="btn soft tap" id="aSignupBtn" onclick="doSignup()">Nov račun</button>
         <button class="btn soft tap" onclick="closeOvl('authOvl')">Nazaj</button>
       </div>
+      <div id="aOk" style="display:none;margin-top:12px;border:1px solid currentColor;border-radius:12px;padding:10px 12px;font-size:13px;opacity:.9"></div>
+      <p style="text-align:center;margin:14px 0 0"><a href="#" onclick="doForgot();return false" style="color:inherit;opacity:.7;font-size:13px;text-decoration:underline;text-underline-offset:3px">Pozabljeno geslo?</a></p>
     </div>
   </div>
 
@@ -2676,6 +2678,21 @@ function doLogin(){
     method:'POST',headers:sbHeaders(false),body:JSON.stringify({email:em,password:pw})
   }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
     .then(function(x){ if(x.ok && x.d.access_token) authDone(x.d); else aErr(slErr(x.d.error_description||x.d.msg||x.d.message)); })
+    .catch(function(){ aErr('Ni povezave - poskusi z internetom.'); });
+}
+/* pozabljeno geslo: povezava iz e-pošte odpre foqs.si/hub, kjer se vpiše novo geslo (ena prijava za vse foqs. aplikacije) */
+function aOk(msg){
+  var e=document.getElementById('aOk');
+  if(msg){ e.textContent=msg; e.style.display='block'; } else e.style.display='none';
+}
+function doForgot(){
+  aErr(null); aOk(null);
+  var em=document.getElementById('aEmail').value.trim();
+  if(!em){ aErr('Najprej zgoraj vpiši e-pošto, potem klikni Pozabljeno geslo.'); document.getElementById('aEmail').focus(); return; }
+  fetch(SB_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent('https://foqs.si/hub/'),{
+    method:'POST',headers:sbHeaders(false),body:JSON.stringify({email:em})
+  }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {ok:r.ok,d:d}; }); })
+    .then(function(x){ if(x.ok) aOk('Če ta e-pošta ima račun, je povezava za novo geslo na poti. Odpri e-pošto in klikni povezavo.'); else aErr(slErr(x.d.error_description||x.d.msg||x.d.message)); })
     .catch(function(){ aErr('Ni povezave - poskusi z internetom.'); });
 }
 function doSignup(){

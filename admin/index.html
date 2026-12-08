@@ -120,6 +120,7 @@ input:focus{outline:none;border-color:var(--teal)}
     <label>Password<input id="gPass" type="password" autocomplete="current-password"></label>
     <button id="gBtn" class="primary">Sign in</button>
     <p id="gMsg" class="hint" role="status"></p>
+    <p class="hint"><a href="#" id="gForgot">Forgot password?</a></p>
     <p class="hint">One login for all foqs. apps. <a href="/hub">Back to the hub</a></p>
   </div>
 </section>
@@ -400,6 +401,15 @@ async function signIn() {
   boot();
 }
 $('gBtn').addEventListener('click', signIn);
+/* forgot password: the emailed link opens foqs.si/hub, where the new password is set */
+$('gForgot').addEventListener('click', async function (e) {
+  e.preventDefault();
+  const email = $('gEmail').value.trim();
+  if (!email) { $('gMsg').textContent = 'Type your email above first, then click Forgot password.'; $('gEmail').focus(); return; }
+  $('gMsg').textContent = 'Sending the link …';
+  const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://foqs.si/hub/' });
+  $('gMsg').textContent = r.error ? 'Could not send it. Try again in a minute.' : 'If this email has an account, a reset link is on its way.';
+});
 $('gPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') signIn(); });
 
 async function boot() {

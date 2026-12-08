@@ -1,5 +1,5 @@
 /* foqs. flow service worker. Scope is /flow/ only, cache name is unique. */
-const CACHE = 'foqs-flow-v1';
+const CACHE = 'foqs-flow-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('foqs-flow-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

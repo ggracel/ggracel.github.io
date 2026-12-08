@@ -236,7 +236,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .gn{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--tx)}
 .li button.av{cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}.li button.av:hover{transform:scale(1.1);box-shadow:0 0 0 2px rgba(var(--acc-rgb),.5)}
 .fdel{display:block;width:100%;margin-top:12px;padding:11px;border-radius:13px;color:var(--out);font-weight:500;font-size:13px;transition:background .2s}.fdel:hover{background:rgba(240,128,106,.12)}
-.login.chk .fld,.login.chk .lbtn,.login.chk .lerr{display:none}
+.login.chk .fld,.login.chk .lbtn,.login.chk .lerr,.login.chk .lfg{display:none}
+.lfg{display:block;margin:12px auto 0;padding:4px 2px;border:0;background:none;color:var(--mu);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lfg:hover{color:var(--acc)}
 .lload{display:none;align-items:center;gap:10px;color:var(--mu);font-size:13px}.login.chk .lload{display:flex}
 .lload i{width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--acc);border-top-color:transparent;animation:spin .7s linear infinite}
 .notes{border:1px solid var(--line);border-radius:13px;margin-bottom:14px;overflow:hidden;background:rgba(255,255,255,.012);animation:rise .6s var(--ease) both}
@@ -400,6 +401,7 @@ body.framed .app{width:400px;height:min(840px,calc(100vh - 36px));border-radius:
       <div class="fld"><label for="lpass">Geslo</label><input id="lpass" type="password" name="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password"></div>
       <button class="lbtn" type="submit"><span>Prijava</span></button>
       <div class="lerr" id="lerr" role="alert"></div>
+      <button type="button" class="lfg" id="lfg">Pozabljeno geslo?</button>
     </form>
   </div>
   </div>
@@ -625,6 +627,12 @@ async function boot(){mlab(0);layout();let u=null;try{u=await store.init()}catch
 /* ---------- dogodki ---------- */
 $('#nav').insertAdjacentHTML('beforeend',VIEWS.map((v,i)=>`<button data-v="${i}"><svg viewBox="0 0 24 24">${IC[i]}</svg><span>${v}</span></button>`).join(''));navOff();
 $('#lform').addEventListener('submit',e=>{e.preventDefault();doLogin()});
+/* pozabljeno geslo: povezava iz e-pošte odpre foqs.si/hub, kjer se vpiše novo geslo */
+$('#lfg').addEventListener('click',async()=>{const er=$('#lerr'),em=$('#lmail').value.trim();er.style.color='';if(!em){er.textContent='Najprej zgoraj vpiši email, potem klikni Pozabljeno geslo.';$('#lmail').focus();return}
+ if(!sb){er.textContent='Povezava s strežnikom ni uspela. Osveži stran.';return}er.textContent='Pošiljam povezavo ...';
+ const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:'https://foqs.si/hub/'});
+ if(error){er.textContent=/rate|seconds|too many/i.test(error.message)?'Preveč poskusov. Počakaj minuto in poskusi znova.':'Povezave ni bilo mogoče poslati. Poskusi znova.';return}
+ er.style.color='var(--acc)';er.textContent='Če ta email ima račun, je povezava za novo geslo na poti. Odpri pošto in klikni povezavo.'});
 document.addEventListener('click',e=>{if(e.target.id==='undo'){const t=$('#toast');if(t._u){t._u();t._u=null}t.classList.remove('on');return}
  const t=e.target.closest('button,[data-act],[data-obend],[data-ym],[data-nedit],[data-inedit],[data-edit],[data-iedit],[data-gname],[data-gtarget],[data-pay],[data-ipay],#story');if(!t)return;const d=t.dataset,ym=S.ym;
  if(d.jump){S.story=0;swap(-1,()=>{S.ym=d.jump;S.view=1;S.filter='neplačano';S.grp=0});nav(1);setTimeout(()=>mlab(-1),D.set.calm?0:170)}
